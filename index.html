@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test: Psychologia Różnic Indywidualnych</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== START SCREEN ===== -->
+  <div id="screen-start" class="screen active">
+    <div class="card start-card">
+      <h1>Psychologia Różnic Indywidualnych</h1>
+      <p class="subtitle">Test przygotowawczy · SWPS Wrocław · 2025/2026</p>
+
+      <div class="filter-section">
+        <h3 class="filter-heading">Źródła pytań</h3>
+        <div class="checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="filter-cwiczenia" checked>
+            <span class="ch-box"></span>
+            Ćwiczenia
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="filter-wyklad" checked>
+            <span class="ch-box"></span>
+            Wykłady
+          </label>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h3 class="filter-heading">Bloki tematyczne</h3>
+        <div id="block-buttons" class="block-buttons"></div>
+      </div>
+
+      <div id="progress-saved" class="progress-saved" style="display:none">
+        <p>Masz zapisany postęp. Kontynuować od pytania <strong id="saved-q-num">?</strong>?</p>
+        <div class="saved-btns">
+          <button id="btn-continue" class="btn btn-secondary">Kontynuuj</button>
+          <button id="btn-discard-saved" class="btn btn-ghost">Zacznij od nowa</button>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn btn-primary btn-full">Rozpocznij test</button>
+      <p id="q-count-info" class="q-count-info"></p>
+    </div>
+  </div>
+
+  <!-- ===== QUESTION SCREEN ===== -->
+  <div id="screen-question" class="screen">
+
+    <!-- top bar -->
+    <div class="top-bar">
+      <div class="progress-info">
+        <div class="progress-bar-wrap">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <span id="q-number" class="q-number-text"></span>
+      </div>
+      <div class="score-display">
+        <span id="score-correct" class="score-green">0</span><span class="score-sep">/</span><span id="score-total">0</span>
+      </div>
+    </div>
+
+    <!-- question card -->
+    <div class="card question-card">
+      <div class="question-meta" id="question-meta"></div>
+      <h2 id="question-text" class="question-text"></h2>
+      <div id="answers-container" class="answers-container"></div>
+      <div class="hint-area">
+        <button id="btn-hint" class="btn btn-hint" style="display:none">💡 Wskazówka</button>
+        <div id="hint-text" class="hint-text" style="display:none"></div>
+      </div>
+    </div>
+
+    <!-- mini-lesson panel — auto-shown after answering -->
+    <div id="mini-lesson-panel" class="mini-lesson-panel" style="display:none">
+      <button id="btn-close-lesson" class="btn-close-lesson" title="Zamknij">✕</button>
+      <div id="mini-lesson-content" class="mini-lesson-content"></div>
+    </div>
+
+    <!-- bottom action bar (always visible) -->
+    <div class="bottom-bar">
+      <button id="btn-back" class="btn btn-secondary btn-sm">← Cofnij</button>
+      <button id="btn-starred" class="btn btn-star btn-sm">☆ Powtórka</button>
+      <button id="btn-next" class="btn btn-primary btn-sm" disabled>Dalej →</button>
+    </div>
+
+  </div>
+
+  <!-- ===== SUMMARY SCREEN ===== -->
+  <div id="screen-summary" class="screen">
+    <div class="card summary-card">
+      <h2 class="summary-title">Wynik testu</h2>
+      <div id="summary-score" class="score-big"></div>
+      <div id="summary-percent" class="score-percent"></div>
+      <div id="summary-medal" class="summary-medal"></div>
+      <div id="summary-blocks" class="summary-blocks"></div>
+      <div class="summary-actions">
+        <button id="btn-review-wrong" class="btn btn-secondary">Powtórz błędne</button>
+        <button id="btn-review-starred" class="btn btn-secondary">Powtórz z gwiazdką</button>
+        <button id="btn-restart" class="btn btn-primary">Zacznij od nowa</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
